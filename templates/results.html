@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Review Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="content">
+        <div class="table-users">
+            <h1>Admission Prediction Result</h1>
+            <div class="result">
+                <p>Your chance for admission is 
+                    <span class="prediction-value {% if prediction < 0.4 %}low{% else %}high{% endif %}">
+                        {{ (prediction * 100) | round(2) }}%
+                    </span>
+                </p>
+            </div>
+            <div class="footer">
+                <p>Good luck with your application!</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

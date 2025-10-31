@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>University Admission Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="content">
+    <h1 style="text-align: center">Predict Your Chances for Admission</h1>
+
+    <div class="form">
+        <form action="/predict" method="POST">
+            <div class="input-container">
+                <label for="gre_score">GRE Score (0-340):</label>
+                <input type="number" name="gre_score" id="gre_score" placeholder="GRE Score" min="0" max="340" required>
+            </div>
+
+            <div class="input-container">
+                <label for="toefl_score">TOEFL Score (Optional, 0-120):</label>
+                <input type="number" name="toefl_score" id="toefl_score" placeholder="TOEFL Score" min="0" max="120">
+            </div>
+
+            <div class="input-container">
+                <label for="university_rating">University Rating (1-5):</label>
+                <input type="number" name="university_rating" id="university_rating" placeholder="University Rating" min="1" max="5" required>
+                <small>Rating starts from 1 (Highest) to 5 (Lowest).</small>
+            </div>
+
+            <div class="university-rating-details" id="rating-details" style="css/style.css">
+            </div>
+
+            <div class="input-container">
+                <label for="sop">SOP Score (0-5):</label>
+                <input type="number" name="sop" id="sop" placeholder="SOP Score" step="any" min="0" max="5" required>
+                <small>Score starts from higher to lower is 0 to 5.</small>
+            </div>
+            
+            <div class="input-container">
+                <label for="lor">LOR Score (0-5):</label>
+                <input type="number" name="lor" id="lor" placeholder="LOR Score" step="any" min="0" max="5" required>
+                <small>Score starts from higher to lower is 0 to 5.</small>
+            </div>
+
+            <div class="input-container">
+                <label for="cgpa">CGPA (0-10):</label>
+                <input type="number" name="cgpa" id="cgpa" placeholder="CGPA" step="any" min="0" max="10" required>
+            </div>
+
+            <div class="input-container" style="margin-bottom: 20px;">
+                <label for="research">Research Experience:</label>
+                <select name="research" id="research" required>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="input-container">
+                <input type="submit" value="Predict">
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function displayRatingDetails() {
+        const rating = document.getElementById("university_rating").value;
+        const detailsDiv = document.getElementById("rating-details");
+
+        detailsDiv.style.display = "none";
+        detailsDiv.innerHTML = "";
+
+        if (rating) {
+            detailsDiv.style.display = "block";
+
+            let content = "";
+            let universityList = [];
+
+            switch (parseInt(rating)) {
+                case 1:
+                    content = "<p><strong>Rating 1 (Highest):</strong> Top-tier universities. Excellent chances with a well-rounded and exceptional profile.</p>";
+                    universityList = ["Harvard University", "Stanford University", "MIT", "Oxford University", "Cambridge University"];
+                    break;
+                case 2:
+                    content = "<p><strong>Rating 2:</strong> High-ranked universities with a good chance if you have a solid profile.</p>";
+                    universityList = ["University of California, Berkeley", "University of Chicago", "Columbia University", "Yale University", "Princeton University"];
+                    break;
+                case 3:
+                    content = "<p><strong>Rating 3:</strong> These universities are fairly competitive. Ensure your scores are above average.</p>";
+                    universityList = ["University of Michigan", "University of Texas at Austin", "Purdue University", "Boston University", "University of Washington"];
+                    break;
+                case 4:
+                    content = "<p><strong>Rating 4:</strong> Moderate-ranked universities. Good chances with a strong application.</p>";
+                    universityList = ["University of Miami", "Florida State University", "University of Denver", "University of Minnesota", "University of Colorado Boulder"];
+                    break;
+                case 5:
+                    content = "<p><strong>Rating 5 (Lowest):</strong> These are typically low-ranked universities, and you may face challenges in getting admitted.</p>";
+                    universityList = ["University of Phoenix", "DeVry University", "Ashford University", "Capella University", "University of the Cumberlands"];
+                    break;
+                default:
+                    content = "<p>Please select a valid rating.</p>";
+                    break;
+            }
+
+            if (universityList.length > 0) {
+                content += "<p><strong>Suggested Universities:</strong></p><ul>";
+                universityList.forEach(function(university) {
+                    content += "<li>" + university + "</li>";
+                });
+                content += "</ul>";
+            }
+
+            detailsDiv.innerHTML = content;
+        }
+    }
+
+    document.getElementById("university_rating").addEventListener("change", displayRatingDetails);
+</script>
+
+{% endblock %}
